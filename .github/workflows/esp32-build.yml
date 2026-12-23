@@ -1,11 +1,15 @@
 name: ESP32 Build
 
 on:
+  workflow_call:
   push:
     branches: [main]
     paths:
       - 'ESP/**'
       - '.github/workflows/esp32-build.yml'
+
+permissions:
+  contents: read
 
 jobs:
   build:

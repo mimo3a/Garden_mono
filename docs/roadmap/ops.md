@@ -17,12 +17,13 @@
 
 ## OPS-0. CI
 
-- [ ] **OPS-0-1. CI на `develop` и PR, деплой после тестов**
+- [~] **OPS-0-1. CI на `develop` и PR, деплой после тестов**
   - Сделать:
     - новый workflow `ci.yml` на push в `develop` и на PR в `develop`/`main`, с фильтрами путей и отдельными jobs: `firmware-l476` (сборка из FW-0-1 + хост-тесты FW-0-3), `esp32` (`pio run` с `secrets.h.example`), `backend` (`./mvnw test`), `frontend` (`npm ci`, `lint`, `test`, `build`);
     - в `backend-deploy` и `frontend-deploy` — шаг тестов перед сборкой образа (или `needs:` на job тестов);
     - jobs, для которых ещё нет задачи-основы (L476-сборка, тесты frontend), добавлять по мере выполнения FW-0-1 / FE-0-1 — не делать падающий CI.
   - Готово, когда: YAML валиден (actionlint), деплойные workflow ведут себя как раньше при зелёных тестах; первый прогон проверяет Алекс.
+  - Заметка (2026-12-23): `ci.yml`, `backend-checks.yml`, `frontend-checks.yml`, деплой после проверок; ветка `feature/OPS-0-1-ci`. actionlint без ошибок. Проверить: первый прогон на GitHub, пробные PR, защита веток. Сборка L476 добавится в FW-0-1, линт и тесты frontend — в FE-0-1, тесты backend — в BE-0-1.
 
 ---
 

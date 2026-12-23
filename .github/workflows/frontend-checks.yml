@@ -1,0 +1,36 @@
+name: Frontend Checks
+
+# Called from ci.yml and frontend-deploy.yml.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: garden-frontend
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Same major version as garden-frontend/Dockerfile.
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: garden-frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Lint and tests are added by FE-0-1.
+      - name: Build
+        run: npm run build

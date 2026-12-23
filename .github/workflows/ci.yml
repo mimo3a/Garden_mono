@@ -1,0 +1,88 @@
+name: CI
+
+# Contract: specs/001-m0-foundation/contracts/checks.md
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      firmware: ${{ steps.detect.outputs.firmware }}
+      esp32: ${{ steps.detect.outputs.esp32 }}
+      backend: ${{ steps.detect.outputs.backend }}
+      frontend: ${{ steps.detect.outputs.frontend }}
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Detect changed components
+        id: detect
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PUSH_BASE: ${{ github.event.before }}
+        run: |
+          # For a pull request HEAD is the merge commit; its first parent is the target branch.
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            base="$(git rev-parse HEAD^1)"
+          else
+            base="$PUSH_BASE"
+          fi
+          result="$(bash .github/scripts/changed-components.sh "$base" HEAD)"
+          echo "$result" | tee -a "$GITHUB_OUTPUT"
+
+      # Replaced by a real build job in FW-0-1.
+      - name: Warn about unchecked STM32L476 firmware
+        if: steps.detect.outputs.firmware == 'true'
+        run: echo "::warning::STM32L476 firmware is not built in CI yet (FW-0-1). Build it in the IDE before merging."
+
+  esp32:
+    needs: changes
+    if: needs.changes.outputs.esp32 == 'true'
+    uses: ./.github/workflows/esp32-build.yml
+
+  backend:
+    needs: changes
+    if: needs.changes.outputs.backend == 'true'
+    uses: ./.github/workflows/backend-checks.yml
+
+  frontend:
+    needs: changes
+    if: needs.changes.outputs.frontend == 'true'
+    uses: ./.github/workflows/frontend-checks.yml
+
+  # The only check to mark as required in branch protection. It always runs,
+  # so a documentation-only pull request is not blocked.
+  ci:
+    name: ci
+    needs: [changes, esp32, backend, frontend]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check results
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "changes: $CHANGES; all jobs: $RESULTS"
+          [[ "$CHANGES" == "success" ]] || exit 1
+          for result in $RESULTS; do
+            [[ "$result" == "success" || "$result" == "skipped" ]] || exit 1
+          done
