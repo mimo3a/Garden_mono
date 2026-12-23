@@ -22,6 +22,9 @@ ESP/include/secrets.h
 # Environment
 .env
 
+# Claude Code personal settings
+.claude/settings.local.json
+
 # Mosquitto credentials (server only; templates in mosquitto/)
 mosquitto_passwd
 mosquitto_acl
@@ -34,6 +37,9 @@ mosquitto_acl
 # STM32CubeIDE build artifacts
 **/Debug/
 **/Release/
+
+# STM32L476 command-line build
+STM-L476-FreeRTOS/**/build/
 .metadata/
 
 Claude outputs/
