@@ -46,10 +46,10 @@ jobs:
           result="$(bash .github/scripts/changed-components.sh "$base" HEAD)"
           echo "$result" | tee -a "$GITHUB_OUTPUT"
 
-      # Replaced by a real build job in FW-0-1.
-      - name: Warn about unchecked STM32L476 firmware
-        if: steps.detect.outputs.firmware == 'true'
-        run: echo "::warning::STM32L476 firmware is not built in CI yet (FW-0-1). Build it in the IDE before merging."
+  firmware-l476:
+    needs: changes
+    if: needs.changes.outputs.firmware == 'true'
+    uses: ./.github/workflows/firmware-l476-build.yml
 
   esp32:
     needs: changes
@@ -70,7 +70,7 @@ jobs:
   # so a documentation-only pull request is not blocked.
   ci:
     name: ci
-    needs: [changes, esp32, backend, frontend]
+    needs: [changes, firmware-l476, esp32, backend, frontend]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

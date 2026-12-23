@@ -21,7 +21,7 @@
 
 | Компонент | Каталог | Команда |
 |---|---|---|
-| L476, сборка | `STM-L476-FreeRTOS/STM_Garden_V2` | `cmake --workflow --preset debug` |
+| L476, сборка | `STM-L476-FreeRTOS/STM_Garden_V2` | `build.ps1` (Windows) или `cmake --preset Debug`, затем `cmake --build --preset Debug` |
 | L476, хост-тесты | `STM-L476-FreeRTOS/STM_Garden_V2/tests` | `cmake --workflow --preset host` |
 | ESP32 | `ESP` | `pio run` |
 | Backend | `garden-backend` | `./mvnw verify` |

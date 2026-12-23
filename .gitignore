@@ -32,6 +32,7 @@ mosquitto_acl
 # IDE
 .metadata/
 .vscode/
+!STM-L476-FreeRTOS/STM_Garden_V2/.vscode/
 *.iml
 
 # STM32CubeIDE build artifacts

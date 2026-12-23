@@ -9,7 +9,7 @@
 - Нет: DS18B20, батареи, сна, watchdog, приёма UART, `deviceId`, калибровки.
 - Драйвер `Core/MyLib/ads1115.c` идентичен F103: `HAL_MAX_DELAY` на I2C, `HAL_Delay` на время конверсии.
 - `configTOTAL_HEAP_SIZE` = 8192, нет `configCHECK_FOR_STACK_OVERFLOW` и malloc-failed hook. Timebase HAL — TIM6.
-- Сборка только в STM32CubeIDE, `.ioc` ведётся в CubeMX.
+- Сборка только в STM32CubeIDE, `.ioc` ведётся в CubeMX. (С 2026-12-23: CMake из CubeMX и VS Code, см. FW-0-1.)
 
 ## Справка для агента
 - Пользовательский код — только в `USER CODE BEGIN/END` файлов `main.c`, `freertos.c`, `stm32l4xx_it.c`, `stm32l4xx_hal_msp.c`. Новые модули — в `L476/Core/App/` (логика приложения) и `L476/Core/MyLib/` (драйверы).
@@ -21,7 +21,7 @@
 
 ## FW-0. Фундамент
 
-- [ ] **FW-0-1. Headless-сборка L476** `[DECISION]` `[CUBEMX]`
+- [~] **FW-0-1. Headless-сборка L476** `[DECISION]` `[CUBEMX]`
   - Варианты:
     - (a) CMake, сгенерированный CubeMX (Project Manager → Toolchain/IDE = CMake), + `arm-none-eabi-gcc`;
     - (b) Makefile, сгенерированный CubeMX (тот же путь, Toolchain = Makefile; в новых версиях CubeMX может отсутствовать);
@@ -29,6 +29,8 @@
   - Рекомендация: (a) — поддерживается CubeMX и VS Code, не ломается при регенерации. Проект CubeIDE должен продолжать собираться.
   - Сделать: шаги в CubeMX для Алекса; `L476/BUILD.md` (команды сборки); сборка без ошибок; список текущих warnings в `L476/BUILD.md`.
   - Готово, когда: `cmake --build` из чистого клона даёт `.elf`/`.bin`; job добавлен в CI (OPS-0-1).
+  - Решено (2026-12-23): вариант (a), CMake из CubeMX; код, сборка и отладка в VS Code. CubeMX больше не обновляет проект CubeIDE, поэтому требование о его сборке снято.
+  - Заметка (2026-12-23): собрано локально, 0 предупреждений; на плате отладка проверена на пробной копии (точка останова, переменные, задачи FreeRTOS). Осталось: `F5` в рабочем проекте и зелёный CI.
 
 - [ ] **FW-0-2. Диагностика FreeRTOS** `[CUBEMX]`
   - Зависит от: FW-0-1
