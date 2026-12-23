@@ -10,7 +10,13 @@ on:
       - '.github/workflows/backend-deploy.yml'
 
 jobs:
+  checks:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/backend-checks.yml
+
   build-and-deploy:
+    needs: checks
     runs-on: ubuntu-latest
     permissions:
       contents: read

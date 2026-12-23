@@ -9,7 +9,13 @@ on:
       - '.github/workflows/frontend-deploy.yml'
 
 jobs:
+  checks:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/frontend-checks.yml
+
   build-and-deploy:
+    needs: checks
     runs-on: ubuntu-latest
     permissions:
       contents: read

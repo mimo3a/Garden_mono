@@ -127,14 +127,28 @@ The current compose setup expects the external Docker network `mimozalab-network
 
 ## CI/CD
 
-GitHub Actions build the individual components using path-scoped workflows:
+Every pull request to `develop` or `main` and every push to `develop` runs `ci.yml`. It checks only the changed components; a change to the workflows checks all of them. The final job `ci` summarises the result.
 
-- `backend-deploy.yml` - backend build/deploy
-- `frontend-deploy.yml` - frontend build/deploy
+GitHub Actions workflows:
+
+- `ci.yml` - selects and runs the checks below, then reports `ci`
+- `backend-checks.yml` - backend build and tests
+- `frontend-checks.yml` - frontend build
+- `backend-deploy.yml` - backend checks, then build/deploy (push to `main` or manual start)
+- `frontend-deploy.yml` - frontend checks, then build/deploy (push to `main`)
 - `esp32-build.yml` - ESP32 firmware build
 - `release-firmware.yml` - firmware release packaging (ESP32 only for now)
 
 The L476 firmware has no CI build yet; it needs a headless build (CubeIDE headless or a Makefile/CMake export) before STM32 binaries can be attached to releases again.
+
+### Branch protection
+
+Set up once in GitHub, after the first `ci` run: Settings -> Rules -> Rulesets -> New branch ruleset.
+
+1. Enforcement status: Active. Target branches: `develop` and `main`.
+2. Enable "Require a pull request before merging" with 0 required approvals (GitHub does not let you approve your own pull request).
+3. Enable "Require status checks to pass" and add only the check `ci`.
+4. Keep "Block force pushes" enabled.
 
 ## Embedded engineering notes
 
