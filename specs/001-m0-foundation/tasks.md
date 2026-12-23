@@ -19,7 +19,7 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 **Алекс:** закоммитить `.specify/`, `.claude/skills/` и `specs/` в ветке `feature/M0-spec-kit` и слить PR в `develop`
+- [x] T001 **Алекс:** закоммитить `.specify/`, `.claude/skills/` и `specs/` в ветке `feature/M0-spec-kit` и слить PR в `develop`
 - [x] T002 [P] Добавить `**/build/` прошивки L476 и `.claude/settings.local.json` в `.gitignore`
 
 ---
@@ -58,7 +58,7 @@
 
 **Сначала решение D1** (T047–T049; номера добавлены позже, выполняются первыми). T012–T016 описывают вариант 1 и уточняются после выбора.
 
-- [ ] T047 [US2] Подготовить отдельную копию проекта для VS Code вне рабочего каталога `L476/`, с настройкой отладки и окном FreeRTOS, и инструкцию проверки
+- [x] T047 [US2] Подготовить отдельную копию проекта для VS Code вне рабочего каталога `L476/`, с настройкой отладки и окном FreeRTOS, и инструкцию проверки
 - [ ] T048 [US2] **Алекс:** проверить на плате отладку копии в VS Code: прошивка, точки останова, переменные, регистры, задачи FreeRTOS
 - [ ] T049 [US2] **Алекс:** выбрать способ сборки; агент записывает решение в `research.md` (D1) и `docs/roadmap/firmware.md` (FW-0-1) и уточняет T012–T016
 - [ ] T012 [P] [US2] Создать `L476/cmake/arm-none-eabi.cmake`: Cortex-M4, `fpv4-sp-d16`, hard float, поиск GCC в `PATH` или по переменной
@@ -79,12 +79,12 @@
 
 ### Backend (BE-0-1)
 
-- [ ] T017 [US3] Добавить тестовые зависимости и `testcontainers.version` 1.21.4 в `garden-backend/pom.xml`
-- [ ] T018 [US3] Добавить свойство `mqtt.enabled` (по умолчанию `true`) для входящего адаптера в `garden-backend/src/main/java/com/example/garden/config/MqttConfig.java`
-- [ ] T019 [US3] Создать базу тестов: `garden-backend/src/test/java/com/example/garden/TestDatabase.java` (PostgreSQL 16) и `garden-backend/src/test/resources/application-test.properties` (`mqtt.enabled=false`)
-- [ ] T020 [P] [US3] Тест запуска контекста в `garden-backend/src/test/java/com/example/garden/GardenBackendApplicationTests.java`
-- [ ] T021 [P] [US3] Тесты анонимного доступа, CSRF и роли ADMIN в `garden-backend/src/test/java/com/example/garden/config/SecurityConfigTest.java`
-- [ ] T022 [P] [US3] Тесты видимости: владелец, чужой пользователь, ADMIN, неизвестный датчик в `garden-backend/src/test/java/com/example/garden/service/SensorAccessServiceTest.java`
+- [x] T017 [US3] Добавить тестовые зависимости и `testcontainers.version` 1.21.4 в `garden-backend/pom.xml`
+- [x] T018 [US3] Добавить свойство `mqtt.enabled` (по умолчанию `true`) для входящего адаптера в `garden-backend/src/main/java/com/example/garden/config/MqttConfig.java`
+- [x] T019 [US3] Создать базу тестов: `garden-backend/src/test/java/com/example/garden/TestDatabase.java` (PostgreSQL 16) и `garden-backend/src/test/resources/application-test.properties` (`mqtt.enabled=false`)
+- [x] T020 [P] [US3] Тест запуска контекста в `garden-backend/src/test/java/com/example/garden/GardenBackendApplicationTests.java`
+- [x] T021 [P] [US3] Тесты анонимного доступа, CSRF и роли ADMIN в `garden-backend/src/test/java/com/example/garden/config/SecurityConfigTest.java`
+- [x] T022 [P] [US3] Тесты видимости: владелец, чужой пользователь, ADMIN, неизвестный датчик в `garden-backend/src/test/java/com/example/garden/service/SensorAccessServiceTest.java`
 
 ### Frontend (FE-0-1)
 
