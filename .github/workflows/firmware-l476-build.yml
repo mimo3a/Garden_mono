@@ -1,0 +1,42 @@
+name: L476 Firmware Build
+
+# Called from ci.yml.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: STM-L476-FreeRTOS/STM_Garden_V2
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Arm GCC
+        uses: carlosperate/arm-none-eabi-gcc-action@49f4db4520f840e77ab1e99b24cfac2c540a21b1 # v1.14.1
+        with:
+          release: 13.3.Rel1
+
+      # CMake and Ninja are part of the GitHub runner image.
+      - name: Build, treating warnings as errors
+        run: |
+          cmake --preset Debug -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+          cmake --build --preset Debug
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware-l476-debug
+          path: |
+            STM-L476-FreeRTOS/STM_Garden_V2/build/Debug/STM_Garden_V2.elf
+            STM-L476-FreeRTOS/STM_Garden_V2/build/Debug/STM_Garden_V2.bin
+            STM-L476-FreeRTOS/STM_Garden_V2/build/Debug/STM_Garden_V2.hex
+          if-no-files-found: error

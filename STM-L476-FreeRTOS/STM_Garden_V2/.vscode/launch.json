@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "L476: flash and debug",
+      "type": "stlinkgdbtarget",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Build L476",
+      "deviceName": "STM32L476RG",
+      "deviceCore": "Cortex-M4",
+      "runEntry": "main",
+      "imagesAndSymbols": [
+        { "imageFileName": "${workspaceFolder}/build/Debug/STM_Garden_V2.elf" }
+      ],
+      "liveWatch": { "enabled": true, "samplesPerSecond": "4" },
+      "serverRtos": { "enabled": true, "port": "60000", "driver": "freertos" }
+    }
+  ]
+}

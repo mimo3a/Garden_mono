@@ -61,7 +61,7 @@ CubeMX-generated source should keep project code inside `USER CODE BEGIN/END` re
 
 ## V2 STM32L476 + FreeRTOS firmware
 
-The V2 firmware is developed in `STM-L476-FreeRTOS/` on `develop` and feature branches. It is built in STM32CubeIDE; there is no headless Makefile build yet.
+The V2 firmware is developed in `STM-L476-FreeRTOS/` on `develop` and feature branches. CubeMX generates the CMake project; code is written, built and debugged in VS Code. Commands: `STM-L476-FreeRTOS/STM_Garden_V2/BUILD.md`.
 
 Current goals include:
 
@@ -134,6 +134,7 @@ Every pull request to `develop` or `main` and every push to `develop` runs `ci.y
 GitHub Actions workflows:
 
 - `ci.yml` - selects and runs the checks below, then reports `ci`
+- `firmware-l476-build.yml` - STM32L476 firmware build, warnings are errors
 - `backend-checks.yml` - backend build and tests
 - `frontend-checks.yml` - frontend build
 - `backend-deploy.yml` - backend checks, then build/deploy (push to `main` or manual start)
@@ -141,7 +142,7 @@ GitHub Actions workflows:
 - `esp32-build.yml` - ESP32 firmware build
 - `release-firmware.yml` - firmware release packaging (ESP32 only for now)
 
-The L476 firmware has no CI build yet; it needs a headless build (CubeIDE headless or a Makefile/CMake export) before STM32 binaries can be attached to releases again.
+CI keeps the L476 firmware of each run as an artifact. It is not attached to releases yet.
 
 ### Branch protection
 

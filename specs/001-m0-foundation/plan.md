@@ -4,12 +4,12 @@
 
 **Input**: Feature specification from `/specs/001-m0-foundation/spec.md`
 
-**Status**: одобрен Алексом 2026-12-23, кроме способа сборки L476 (D1): его Алекс выберет после проверки отладки в VS Code на отдельной копии проекта
+**Status**: одобрен Алексом 2026-12-23; способ сборки L476 (D1) выбран в тот же день после пробы VS Code на плате
 
 ## Summary
 
 Каждый PR собирается и проверяется в GitHub Actions, деплой ждёт тестов. L476 собирается CMake без
-IDE (свой CMake или CMake из CubeMX — D1, открыто). Backend получает тесты на настоящем PostgreSQL и миграции Flyway, frontend — ESLint и Vitest,
+IDE (CMake из CubeMX, D1). Backend получает тесты на настоящем PostgreSQL и миграции Flyway, frontend — ESLint и Vitest,
 прошивка — хост-тесты и коды фатальных ошибок. Пароль БД уходит в `.env` на сервере.
 Обоснования и альтернативы — [research.md](research.md).
 
