@@ -2,6 +2,7 @@ package com.example.garden.config;
 
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.integration.config.EnableIntegration;
@@ -40,7 +41,9 @@ public MqttPahoClientFactory mqttClientFactory(
         return new DirectChannel();
     }
 
+    /** Subscribes to the broker. Tests set mqtt.enabled=false; it is on by default. */
     @Bean
+    @ConditionalOnProperty(name = "mqtt.enabled", havingValue = "true", matchIfMissing = true)
     public MessageProducer inbound(MqttPahoClientFactory factory) {
         MqttPahoMessageDrivenChannelAdapter adapter =
         new MqttPahoMessageDrivenChannelAdapter(

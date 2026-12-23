@@ -105,6 +105,8 @@ cd garden-backend
 ./mvnw clean package
 ```
 
+Tests need JDK 21 (`JAVA_HOME`) and a running Docker: they start a temporary PostgreSQL 16 container. No MQTT broker or local database is needed.
+
 The backend subscribes to MQTT telemetry, stores measurements in PostgreSQL, and exposes the REST API used by the frontend.
 
 ## Frontend
