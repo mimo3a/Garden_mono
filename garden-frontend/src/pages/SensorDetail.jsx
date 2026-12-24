@@ -53,7 +53,7 @@ export default function SensorDetail() {
   const selected = filterToRange(history, range)
   const temperature = aggregateSeries(history, 'temperature', range)
   const battery = aggregateSeries(history, 'battery', range)
-  const soilTypes = ['soil1', 'soil2', 'soil3', 'soil4'].filter(type => history.some(item => item.type === type))
+  const soilTypes = useMemo(() => ['soil1', 'soil2', 'soil3', 'soil4'].filter(type => history.some(item => item.type === type)), [history])
   const soilData = useMemo(() => {
     const values = new Map()
     soilTypes.forEach(type => aggregateSeries(history, type, range).forEach(point => {
@@ -62,7 +62,7 @@ export default function SensorDetail() {
       values.set(point.time, row)
     }))
     return [...values.values()]
-  }, [history, range, soilTypes.join('|')])
+  }, [history, range, soilTypes])
   const pageRows = history.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE)
   const totalPages = Math.max(1, Math.ceil(history.length / PAGE_SIZE))
 
