@@ -65,7 +65,7 @@
 - [x] T013 [US2] Подключить `Core/MyLib` в `L476/CMakeLists.txt`, добавить `.bin`, `.hex`, `L476/build.ps1` и настройки VS Code `L476/.vscode/`
 - [x] T014 [US2] Собрать из чистой копии GCC 13.3 и написать `L476/BUILD.md`: установка, команды, базовый список предупреждений (пустой)
 - [x] T015 [US2] Создать `.github/workflows/firmware-l476-build.yml` с GCC 13.3.Rel1 (action закреплён по SHA, предупреждение = ошибка, прошивка — artifact) и вызвать его из `ci.yml`
-- [ ] T016 [US2] **Алекс:** запустить отладку рабочего проекта в VS Code (`F5`) и проверить прошивку на плате
+- [x] T016 [US2] **Алекс:** запустить отладку рабочего проекта в VS Code (`F5`) и проверить прошивку на плате
 
 **Checkpoint**: прошивка собирается в IDE, из командной строки и в CI.
 
@@ -88,19 +88,19 @@
 
 ### Frontend (FE-0-1)
 
-- [ ] T023 [US3] Добавить зависимости и скрипты `lint` и `test` в `garden-frontend/package.json` и `garden-frontend/package-lock.json`
-- [ ] T024 [US3] Создать `garden-frontend/eslint.config.js`; ошибки исправить без изменения поведения, остальные перечислить в отчёте
-- [ ] T025 [P] [US3] Тесты `toDate`, `latestByType`, `aggregateSeries` с фиксированным временем и зоной в `garden-frontend/src/utils/sensorData.test.js`
-- [ ] T026 [P] [US3] Тесты границ `getStatus` в `garden-frontend/src/constants/thresholds.test.js`
+- [x] T023 [US3] Добавить зависимости и скрипты `lint` и `test` в `garden-frontend/package.json` и `garden-frontend/package-lock.json`
+- [x] T024 [US3] Создать `garden-frontend/eslint.config.js`; ошибки исправить без изменения поведения, остальные перечислить в отчёте
+- [x] T025 [P] [US3] Тесты `toDate`, `latestByType`, `aggregateSeries` с фиксированным временем и зоной в `garden-frontend/src/utils/sensorData.test.js`
+- [x] T026 [P] [US3] Тесты границ `getStatus` в `garden-frontend/src/constants/thresholds.test.js`
 
 ### Прошивка (FW-0-3, после US2)
 
-- [ ] T027 [US3] Создать проект `L476/tests/` (`CMakeLists.txt`, `CMakePresets.json`, `check.h`) и `L476/tests/test_payload.c` с эталонной строкой текущего JSON на 8 каналов, ошибкой канала и нехваткой буфера
-- [ ] T028 [US3] Вынести `appendf` и сборку JSON из `L476/Core/Src/freertos.c` в `L476/Core/App/payload.c` и `payload.h` без HAL; формат вывода не менять
+- [x] T027 [US3] Создать проект `L476/tests/` (`CMakeLists.txt`, `CMakePresets.json`, `check.h`) и `L476/tests/test_payload.c` с эталонной строкой текущего JSON на 8 каналов, ошибкой канала и нехваткой буфера
+- [x] T028 [US3] Вынести `appendf` и сборку JSON из `L476/Core/Src/freertos.c` в `L476/Core/App/payload.c` и `payload.h` без HAL; формат вывода не менять
 
 ### CI
 
-- [ ] T029 [US3] Добавить `lint` и `test` в `.github/workflows/frontend-checks.yml`, хост-тесты в job `firmware-l476` в `.github/workflows/ci.yml`
+- [x] T029 [US3] Добавить `lint` и `test` в `.github/workflows/frontend-checks.yml`, хост-тесты в job `firmware-l476` (`.github/workflows/firmware-l476-build.yml`)
 
 **Checkpoint**: тесты трёх компонентов зелёные локально и в CI.
 
@@ -144,7 +144,7 @@
 ## Phase 8: Polish
 
 - [ ] T043 [P] Обновить команды и описание CI в `CLAUDE.md`, `README.md`, `docs/DEVELOPMENT.md`
-- [ ] T044 [P] Записать отдельную задачу про 6 уязвимостей `npm audit` в «Задачи, найденные при работе» в `docs/roadmap/frontend.md`
+- [x] T044 [P] Записать отдельную задачу про 6 уязвимостей `npm audit` в «Задачи, найденные при работе» в `docs/roadmap/frontend.md`
 - [ ] T045 Пройти все проверки `quickstart.md` и записать результаты с датой
 - [ ] T046 Обновить статусы и заметки 8 задач в `docs/roadmap/*.md`; веху в `docs/ROADMAP.md` закрывает Алекс
 

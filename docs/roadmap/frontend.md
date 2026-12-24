@@ -19,10 +19,10 @@
 
 ## FE-0. Фундамент
 
-- [~] **FE-0-1. Линт и тесты**
+- [x] **FE-0-1. Линт и тесты**
   - Сделать: ESLint (конфиг для React + hooks), Vitest; скрипты `lint` и `test` в `package.json`; тесты для `sensorData.js` и `thresholds.js` (`toDate` с зоной и без, `latestByType`, `aggregateSeries`, `getStatus` на границах). Текущие ошибки линтера — исправить или явно перечислить в отчёте.
   - Готово, когда: `npm run lint && npm test && npm run build` проходят локально и в CI (OPS-0-1).
-  - Заметка (2026-12-23): ESLint 9 и Vitest 3 добавлены. Линтер нашёл 2 ошибки в зависимостях `useMemo` в `SensorDetail.jsx`, исправлены без изменения поведения. Осталось: зелёный CI в PR.
+  - Заметка (2026-12-23): ESLint 9 и Vitest 3 добавлены. Линтер нашёл 2 ошибки в зависимостях `useMemo` в `SensorDetail.jsx`, исправлены без изменения поведения. CI зелёный (PR 24).
 
 ---
 

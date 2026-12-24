@@ -1,0 +1,33 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+    "configurePresets": [
+        {
+            "name": "host",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+        }
+    ],
+    "buildPresets": [
+        { "name": "host", "configurePreset": "host", "configuration": "Debug" }
+    ],
+    "testPresets": [
+        {
+            "name": "host",
+            "configurePreset": "host",
+            "configuration": "Debug",
+            "output": { "outputOnFailure": true },
+            "execution": { "noTestsAction": "error" }
+        }
+    ],
+    "workflowPresets": [
+        {
+            "name": "host",
+            "steps": [
+                { "type": "configure", "name": "host" },
+                { "type": "build", "name": "host" },
+                { "type": "test", "name": "host" }
+            ]
+        }
+    ]
+}

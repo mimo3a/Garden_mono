@@ -37,9 +37,23 @@ cmake --build --preset Debug
 
 Результат: `build/<вариант>/STM_Garden_V2.elf`, `.bin`, `.hex`.
 
+## Тесты без платы
+
+Логика без HAL лежит в `Core/App`, её тесты в `tests/`. Плата не нужна.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File build.ps1 -Test
+```
+
+В VS Code: **Tasks: Run Test Task**. На другой системе, из папки `tests`: `cmake --workflow --preset host` (CMake 3.25+).
+
+Нужен обычный компилятор C. На Windows подходит Visual Studio Build Tools с C++, на Linux GCC.
+
+Новый тест: файл `tests/test_<модуль>.c` и три строки в `tests/CMakeLists.txt` по образцу `test_payload`.
+
 ## Новый файл `.c`
 
-Добавьте его в `CMakeLists.txt`, в раздел `Add user sources here` (сейчас там файлы `Core/MyLib`). Файлы, созданные CubeMX, он добавляет сам в `cmake/stm32cubemx/CMakeLists.txt`; этот файл вручную не менять.
+Добавьте его в `CMakeLists.txt`, в `target_sources` (сейчас там файлы `Core/App` и `Core/MyLib`). Логика без HAL идёт в `Core/App`, драйверы в `Core/MyLib`. Файлы, созданные CubeMX, он добавляет сам в `cmake/stm32cubemx/CMakeLists.txt`; этот файл вручную не менять.
 
 ## Генерация в CubeMX
 
@@ -53,7 +67,7 @@ cmake --build --preset Debug
 
 Базовый список пуст: 0 предупреждений с `-Wall` (GCC 13.3.1, 2026-12-23). В GitHub любое предупреждение компилятора считается ошибкой.
 
-Размер Debug: Flash 36 816 Б, RAM 15 088 Б.
+Размер Debug: Flash 36 848 Б, RAM 15 088 Б.
 
 ## STM32CubeIDE
 

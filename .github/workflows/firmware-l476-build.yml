@@ -20,6 +20,11 @@ jobs:
         with:
           persist-credentials: false
 
+      # Firmware logic without the board, built with the GCC of the runner.
+      - name: Host tests
+        working-directory: STM-L476-FreeRTOS/STM_Garden_V2/tests
+        run: cmake --workflow --preset host
+
       - name: Install Arm GCC
         uses: carlosperate/arm-none-eabi-gcc-action@49f4db4520f840e77ab1e99b24cfac2c540a21b1 # v1.14.1
         with:

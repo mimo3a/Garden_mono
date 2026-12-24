@@ -41,7 +41,7 @@ IDE (CMake из CubeMX, D1). Backend получает тесты на насто
 | backend | `spring-boot-testcontainers`, `testcontainers:postgresql`, `testcontainers:junit-jupiter` 1.21.4, `spring-security-test` | нет, только тесты |
 | frontend | `vitest` 3, `eslint` 9, `@eslint/js`, `eslint-plugin-react`, `eslint-plugin-react-hooks`, `globals` | нет, только разработка |
 | CI | `carlosperate/arm-none-eabi-gcc-action`, официальные `actions/*` | нет |
-| компьютер Алекса | MinGW-w64 (по желанию, для локальных хост-тестов) | нет |
+| компьютер Алекса | MinGW-w64 не понадобился: для хост-тестов есть Visual Studio Build Tools 2022 | нет |
 
 ## Constitution Check
 
