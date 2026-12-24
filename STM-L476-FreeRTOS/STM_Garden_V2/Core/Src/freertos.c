@@ -26,9 +26,7 @@
 /* USER CODE BEGIN Includes */
 #include "cmsis_os.h"
 #include "ads1115.h"
-#include <stdio.h>
-#include <string.h>
-#include <stdarg.h>   
+#include "payload.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -68,34 +66,6 @@ uint8_t  g_mutex_ok   = 0;  /* 1=мьютекс захватился, 0=тайм
 
 /* Private application code --------------------------------------------------*/
 /* USER CODE BEGIN Application */
-typedef struct 
-    {
-         uint8_t dev;
-         uint8_t status; 
-         uint8_t ch; 
-         int16_t raw;
-    } ChReading;
-
-static int appendf(char *buf, size_t size, int pos, const char *fmt, ...)
-{
-    if (pos < 0 || (size_t)pos >= size)
-    {
-        return -1;
-    }
-
-    va_list args;
-    va_start(args, fmt);
-    int n = vsnprintf(buf + pos, size - (size_t)pos, fmt, args);
-    va_end(args);
-
-    if (n < 0 || (size_t)n >= size - (size_t)pos)
-    {
-        return -1;   /* строка обрезана бы — считаем ошибкой */
-    }
-    return pos + n;
-}
-
-
 void SensorTask(void *argument)
 {
     static char buf[512];
@@ -130,26 +100,11 @@ void SensorTask(void *argument)
         }
         osMutexRelease(i2c1MutexHandle);
 
-    /* Сборка JSON: {"channels":[{...},{...},...]} */
-        int pos = 0;
-        pos = appendf(buf, sizeof(buf), pos, "{\"channels\":[");
+        int len = payload_build_channels(buf, sizeof(buf), channels, CH_TOTAL);
 
-        for (int idx = 0; idx < CH_TOTAL; idx++)
+        if (len > 0)
         {
-            pos = appendf(buf, sizeof(buf), pos,
-                          "%s{\"dev\":%d,\"ch\":%d,\"status\":%d,\"raw\":%d}",
-                          (idx > 0) ? "," : "",
-                          channels[idx].dev,
-                          channels[idx].ch,
-                          channels[idx].status,
-                          channels[idx].raw);
-        }
-
-        pos = appendf(buf, sizeof(buf), pos, "]}\r\n");
-
-        if (pos > 0)
-        {
-            HAL_UART_Transmit(&huart1, (uint8_t *)buf, (uint16_t)pos, HAL_MAX_DELAY);
+            HAL_UART_Transmit(&huart1, (uint8_t *)buf, (uint16_t)len, HAL_MAX_DELAY);
         }
 
         osDelay(1000);

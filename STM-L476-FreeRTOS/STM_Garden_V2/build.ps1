@@ -1,6 +1,10 @@
 # Builds the firmware with the ST tools that VS Code installs.
 # Usage: ./build.ps1 [-Preset Debug|Release]
-param([ValidateSet('Debug', 'Release')][string]$Preset = 'Debug')
+#        ./build.ps1 -Test    runs the host tests on this computer, no board needed
+param(
+    [ValidateSet('Debug', 'Release')][string]$Preset = 'Debug',
+    [switch]$Test
+)
 
 $bundles = Join-Path $env:LOCALAPPDATA 'stm32cube\bundles'
 foreach ($tool in 'gnu-tools-for-stm32\13.3*', 'cmake\4.*', 'ninja\1.*') {
@@ -11,6 +15,16 @@ foreach ($tool in 'gnu-tools-for-stm32\13.3*', 'cmake\4.*', 'ninja\1.*') {
     }
     # First in PATH: another arm-none-eabi-gcc on this computer may be too old.
     $env:PATH = "$bin;$env:PATH"
+}
+
+if ($Test) {
+    Push-Location (Join-Path $PSScriptRoot 'tests')
+    try {
+        cmake --workflow --preset host
+        exit $LASTEXITCODE
+    } finally {
+        Pop-Location
+    }
 }
 
 Push-Location $PSScriptRoot
